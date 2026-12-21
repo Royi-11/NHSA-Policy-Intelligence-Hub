@@ -1,4 +1,4 @@
-""NHSA discovery diagnostics: read-only; does not alter policies.json."""
+"""NHSA discovery diagnostics: read-only; does not alter policies.json."""
 import json, re, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
