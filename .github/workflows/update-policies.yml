@@ -1,0 +1,25 @@
+name: NHSA policy discovery (review only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *' # 08:00 China Standard Time (UTC+8)
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check NHSA listing pages
+        run: python scripts/update_policies.py
+      - name: Upload review report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhsa-discovery-report
+          path: discovery_report.json
+          if-no-files-found: warn
