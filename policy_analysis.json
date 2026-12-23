@@ -1,15 +1,35 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "analyses": [
     {
       "policy_url": "https://www.nhsa.gov.cn/art/2026/12/22/art_109_23723.html",
       "title": "国家医疗保障局办公室关于做好嵌合抗原受体T细胞治疗（CAR-T）医疗服务价格和医保支付工作的通知",
       "status": "pending_review",
-      "summary": "待阅读政策正文及附件后填写，经人工核验后发布。",
-      "key_measures": [],
-      "market_access_implications": {"innovation_drugs": "待评估", "pricing": "待评估", "reimbursement": "待评估", "hospital_access": "待评估"},
-      "watchpoints": [],
-      "evidence": [],
+      "summary": "国家医保局办公室要求各省规范CAR-T治疗相关医疗服务价格项目，新增细胞治疗评估和方案制定费、自体T细胞回输治疗费及血液样本冷冻储藏费等项目，并合理制定价格水平。相关医疗服务项目纳入医保支付范围，依据医保基金支付能力合理确定支付比例，其中血液样本冷冻储藏费纳入医保甲类、全额支付。各省须于2027年1月15日前出台对接落实政策。通知还要求衔接已纳入相关目录的CAR-T药品支持政策，但不等于所有CAR-T药品均纳入基本医保。",
+      "key_measures": [
+        "第一条：以服务产出为导向新增CAR-T相关医疗服务价格项目；T细胞采集按现有“血细胞单采费”项目收费。",
+        "第二条：相关价格项目实行政府指导价，由省级医保部门制定全省统一价格基准，并指导有价格管理权限的统筹地区合理浮动。",
+        "第三条：相关医疗服务价格项目纳入医保支付范围，依据医保基金支付能力合理确定支付比例；血液样本冷冻储藏费纳入医保甲类并全额支付。",
+        "第四条：各省于2027年1月15日前出台对接落实政策，并及时报告实施中的新问题。"
+      ],
+      "market_access_implications": {
+        "innovation_drugs": "政策要求衔接已纳入基本医保药品目录或商保创新药目录的CAR-T类药品支持政策；不能推断所有CAR-T药品费用均由基本医保支付。",
+        "pricing": "新增并规范CAR-T治疗相关医疗服务价格项目，省级制定政府指导价基准；这不是对CAR-T药品出厂价或挂网价直接定价。",
+        "reimbursement": "相关医疗服务项目纳入医保支付范围，支付比例需结合基金支付能力确定；血液样本冷冻储藏费按医保甲类全额支付。",
+        "hospital_access": "推断：规范服务项目及收费依据可能降低医疗机构开展CAR-T治疗的收费管理不确定性；实际影响需结合地方实施政策。"
+      },
+      "watchpoints": [
+        "2027年1月15日前各省出台的对接落实政策。",
+        "各省服务项目价格基准、统筹地区浮动规则及医保支付比例。",
+        "CAR-T药品费用与治疗相关医疗服务费用的支付边界。",
+        "附件《CAR-T细胞治疗医疗服务价格项目新增指南（试行）》的项目名称、计价说明及适用范围。"
+      ],
+      "evidence": [
+        "第一条：新增项目及血细胞单采费衔接。",
+        "第二条：政府指导价、省级价格基准。",
+        "第三条：医保支付范围、血液样本冷冻储藏费甲类全额支付及CAR-T药品政策衔接。",
+        "第四条：2027年1月15日前出台落实政策。"
+      ],
       "reviewed_at": null
     },
     {
@@ -18,7 +38,12 @@
       "status": "pending_review",
       "summary": "待阅读政策正文及附件后填写，经人工核验后发布。",
       "key_measures": [],
-      "market_access_implications": {"innovation_drugs": "待评估", "pricing": "待评估", "reimbursement": "待评估", "hospital_access": "待评估"},
+      "market_access_implications": {
+        "innovation_drugs": "待评估",
+        "pricing": "待评估",
+        "reimbursement": "待评估",
+        "hospital_access": "待评估"
+      },
       "watchpoints": [],
       "evidence": [],
       "reviewed_at": null
