@@ -1,0 +1,19 @@
+name: Merge NRDL analysis (download only)
+on:
+  workflow_dispatch:
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build candidate
+        run: python scripts/merge_nrdl_analysis.py
+      - name: Upload candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: nrdl-analysis-candidate
+          path: policy_analysis_reviewed_candidate.json
+          if-no-files-found: error
