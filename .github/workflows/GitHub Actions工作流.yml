@@ -1,0 +1,18 @@
+name: Validate policy analysis JSON
+on:
+  push:
+    paths:
+      - policy_analysis.json
+      - scripts/validate_policy_analysis.py
+      - .github/workflows/validate-policy-analysis.yml
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate policy analysis data
+        run: python scripts/validate_policy_analysis.py
