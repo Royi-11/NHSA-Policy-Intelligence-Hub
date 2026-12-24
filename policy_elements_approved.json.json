@@ -1,0 +1,338 @@
+{
+  "version": "5.3.1",
+  "items": [
+    {
+      "title": "国家医疗保障局关于征集国家组织集中带量采购药品相关信息的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/23/art_109_23737.html",
+      "source_url": "https://www.nhsa.gov.cn/art/2026/12/23/art_109_23737.html",
+      "source_quality": "extracted_needs_review",
+      "elements": [
+        {
+          "element": "procurement",
+          "evidence_quotes": [
+            "清单内品种属于国家药监局药品审评中心发布的参比制剂的，请相关参比制剂上市许可持有人或其代理机构提交参比制剂身份及相关证明材料。",
+            "4.可证明本企业产品为参比制剂信息的相关证明材料，如收载于国家药监局药品审评中心发布的化学仿制药参比制剂目录的具体批次序号以及其他有效证明文件。",
+            "根据《国务院办公厅关于推动药品集中带量采购工作常态化制度化开展的意见》（国办发〔2021〕2号）、《国务院办公厅关于健全药品价格形成机制的若干意见》（国办发〔2026〕9号）等文件关于药品医保支付标准与集中带量采购中选价格协同的要求，现面向各医药企业开展国家组织集中带量采购药品相关信息征集工作。"
+          ],
+          "status": "needs_review",
+          "reviewed_conclusion": ""
+        },
+        {
+          "element": "submission",
+          "evidence_quotes": [
+            "请将以上材料2026年12月31日前邮寄至国家医保局医药管理司目录处（以寄出邮戳为准），并同步将全套材料电子版发送至指定邮箱。",
+            "邮寄地址：北京市西城区月坛北小街甲2号"
+          ],
+          "status": "needs_review",
+          "reviewed_conclusion": ""
+        }
+      ],
+      "date_candidates": [
+        {
+          "value": "2026年12月31日前",
+          "context": "请将以上材料2026年12月31日前邮寄至国家医保局医药管理司目录处（以寄出邮戳为准），并同步将全套材料电子版发送至指定邮箱。",
+          "role": "submission_deadline_candidate"
+        }
+      ],
+      "numeric_candidates": [],
+      "review_status": "pending_manual_review",
+      "warnings": [
+        "All roles and thresholds are rule-based candidates requiring source review",
+        "Review unparsed PDF/XLSX attachments separately"
+      ],
+      "review_notes": ""
+    },
+    {
+      "title": "国家医疗保障局办公室关于调整部分医保疾病诊断、手术操作分类与代码工作的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/23/art_109_23734.html",
+      "source_url": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=2a1392d4952b4eb48e00a79493242ace.txt",
+      "source_quality": "extracted_needs_review",
+      "elements": [
+        {
+          "element": "coding",
+          "evidence_quotes": [
+            "调整说明为适配临床诊疗实际，结合按病组（DRG）和病种分值（DIP）付费3.0版分组方案落地等工作需要，现对部分医保疾病诊断、手术操作分类与代码进行调整完善，有关情况说明如下：",
+            "2.调整1条映射关系：将国家临床版3.0疾病诊断代码“K43.900腹疝，不伴有梗阻或坏疽（上腹的）”，原映射至医保代码“K43.600其他未特指的腹疝，伴有梗阻，不伴坏疽”，调整映射至本次新增医保代码“K43.900腹疝，不伴有梗阻或坏疽（上腹的）”。",
+            "1.新增1条诊断代码：K43.900腹疝，不伴有梗阻或坏疽（上腹的）。"
+          ],
+          "status": "needs_review"
+        }
+      ],
+      "date_candidates": [
+        {
+          "value": "2026年12月11日",
+          "context": "国家医疗保障局办公室 2026年12月11日",
+          "role": "document_signature_date_candidate"
+        }
+      ],
+      "numeric_candidates": [],
+      "review_status": "pending_manual_review",
+      "warnings": [
+        "All roles and thresholds are rule-based candidates requiring source review",
+        "Review unparsed PDF/XLSX attachments separately"
+      ]
+    },
+    {
+      "title": "国家医疗保障局办公室关于印发《创新药等新上市药品首发价格挂网操作指引（试行）》的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html",
+      "source_url": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=3aa31472fbbe461d88b90a4e5a3c5457.txt",
+      "source_quality": "extracted_needs_review",
+      "elements": [
+        {
+          "element": "self_assessment",
+          "evidence_quotes": [
+            "1.3.2企业应实事求是做好自评，首发受理单位发现企业采取虚假材料、虚假描述等各种方式拔高自评点数的，可按照企业自评结果降一档办理首发价格；",
+            "提交自评量表需附支持各项自评主张的书证，例如企业主张申报药品符合自评量表“优效试验”计15点的，需附药品审评报告的相关页，并将自评项相应字段以醒目方式作标记。",
+            "1.1.3自评量表“药学基础部分”，化学药品按照“新机制/新靶点”“新的先导化合物”“现有药物的新衍生物或异构体”“新的给药方式”“新的适应症”“新复方制剂”分为6组；",
+            "1.1.6“企业自评点数”=药学基础点数+临床需求点数+循证证据点数，最高可获点数为150点（60+50+40）。"
+          ],
+          "status": "needs_review",
+          "reviewed_conclusion": ""
+        },
+        {
+          "element": "price_stability",
+          "evidence_quotes": [
+            "3.2.4首发价格稳定期内，企业完成药品医保价值评估，真实世界研究证据支持更高价格的，可向原首发受理单位申报上调价格，其他省医保部门参照省域间协同的有关要求调整本地医药采购平台挂网价格。",
+            "为支持创新药品在产品生命周期的起始阶段获得与高投入、高风险相符的收益回报，鼓励有价值、高质量的医药研发，对于新上市药品的首发价格，综合考虑新上市药品自评结果和批准状态，分别赋予3—6年不等的稳定期（自批准上市之日起计算）。",
+            "按照自评点数所处档位、国家药监局的批准状态以及药品上市后研究的完成程度等因素，分别设置药品挂网的首发价格稳定期。",
+            "自评点数低的药品不设置首发价格稳定期，自挂网之日起，即实行常规管理。"
+          ],
+          "status": "confirmed",
+          "reviewed_conclusion": "新上市药品的首发价格稳定期根据企业自评结果及药品批准状态确定，期限为3至6年，自批准上市之日起计算。自评点数低的药品不设置首发价格稳定期。"
+        },
+        {
+          "element": "economic_evidence",
+          "evidence_quotes": [
+            "异议内容针对企业价格构成或者经济性分析结论的，首发受理单位关注申报资料是否符合第二章相关要求，必要时可引导企业合理调整明显不具有经济性的申报价格。",
+            "需1家行业协（学）会出具的推荐书，对企业自评结果、首发价格的具体构成及说明、经济性分析等是否具备行业公允性给出推荐意见。",
+            "格式和内容暂参照基本医保目录药品谈判对药物经济学的要求，并提供境外价格比较。"
+          ],
+          "status": "needs_review",
+          "reviewed_conclusion": ""
+        },
+        {
+          "element": "listing_process",
+          "evidence_quotes": [
+            "1.3.2企业应实事求是做好自评，首发受理单位发现企业采取虚假材料、虚假描述等各种方式拔高自评点数的，可按照企业自评结果降一档办理首发价格；",
+            "新上市药品首发价格挂网申报受理，由首发受理单位按照企业自评结果分类办理，促进高质量创新药品加快进入临床应用。",
+            "3.2.4首发价格稳定期内，企业完成药品医保价值评估，真实世界研究证据支持更高价格的，可向原首发受理单位申报上调价格，其他省医保部门参照省域间协同的有关要求调整本地医药采购平台挂网价格。",
+            "其中首发受理单位同时接收多个新上市药品首发价格申报的，自评点数高的药品优先办理。"
+          ],
+          "status": "needs_review",
+          "reviewed_conclusion": ""
+        }
+      ],
+      "date_candidates": [
+        {
+          "value": "2027年1月1日起",
+          "context": "现印发给你们，请新上市药品首发受理单位结合实际抓好贯彻落实，有关省级医保部门做好支持配合，自2027年1月1日起试行。",
+          "role": "effective_date_candidate"
+        },
+        {
+          "value": "2026年12月17日",
+          "context": "国家医疗保障局办公室 2026年12月17日",
+          "role": "document_signature_date_candidate"
+        }
+      ],
+      "numeric_candidates": [
+        {
+          "value": "60点",
+          "type": "score_candidate",
+          "context": "该部分最高可获点数为60点。"
+        },
+        {
+          "value": "50点",
+          "type": "score_candidate",
+          "context": "该部分最高可获点数为50点。"
+        },
+        {
+          "value": "40点",
+          "type": "score_candidate",
+          "context": "该部分最高可获点数为40点。"
+        },
+        {
+          "value": "150点",
+          "type": "score_candidate",
+          "context": "1.1.6“企业自评点数”=药学基础点数+临床需求点数+循证证据点数，最高可获点数为150点（60+50+40）。"
+        },
+        {
+          "value": "15点",
+          "type": "score_candidate",
+          "context": "提交自评量表需附支持各项自评主张的书证，例如企业主张申报药品符合自评量表“优效试验”计15点的，需附药品审评报告的相关页，并将自评项相应字段以醒目方式作标记。"
+        },
+        {
+          "value": "5年",
+          "type": "duration_candidate",
+          "context": "直接研发成本的分摊年限原则上不低于5年。"
+        },
+        {
+          "value": "15个百分点",
+          "type": "percentage_threshold_candidate",
+          "context": "首发报价中销售费用率或期间费用率比药品领域上市企业近三年平均水平高出15个百分点以上的，申报企业应作出依据充分、逻辑自洽、信息翔实的具体解释。"
+        },
+        {
+          "value": "100%",
+          "type": "formula_component",
+          "context": "首发报价中流通环节差价率\\[（挂网价格－出厂价）/出厂价格×100%\\]大于20%的，申报企业应作出依据充分、逻辑自洽、信息翔实的具体解释。"
+        },
+        {
+          "value": "20%",
+          "type": "percentage_threshold_candidate",
+          "context": "首发报价中流通环节差价率\\[（挂网价格－出厂价）/出厂价格×100%\\]大于20%的，申报企业应作出依据充分、逻辑自洽、信息翔实的具体解释。"
+        },
+        {
+          "value": "1家",
+          "type": "count_candidate",
+          "context": "需1家三级医疗机构出具的临床意见书，对企业自评结果、申报药品首发价格的采购意愿等给出书面意见（结合本医疗机构临床实际，按“采购意愿强烈”“采购意愿一般”或“采购意愿不足”作相应陈述）。"
+        },
+        {
+          "value": "3—6年",
+          "type": "duration_candidate",
+          "context": "为支持创新药品在产品生命周期的起始阶段获得与高投入、高风险相符的收益回报，鼓励有价值、高质量的医药研发，对于新上市药品的首发价格，综合考虑新上市药品自评结果和批准状态，分别赋予3—6年不等的稳定期（自批准上市之日起计算）。"
+        },
+        {
+          "value": "10个工作日",
+          "type": "procedure_duration_candidate",
+          "context": "异议内容可能导致自评分档发生变化的，需在10个工作日内处理异议后再行挂网。"
+        },
+        {
+          "value": "1个工作日",
+          "type": "procedure_duration_candidate",
+          "context": "经公示具备挂网条件的，公示期满后的第1个工作日，在首发价格受理省份的省级医药采购平台正式挂网。"
+        },
+        {
+          "value": "5%",
+          "type": "percentage_threshold_candidate",
+          "context": "企业认为在非首发地区存在采购规模小、配送成本高等客观条件差异的，主张按高于首发价格挂网的，应单独向相关省级医药采购平台申报，申报价格上浮幅度超过5%的，平台可不予受理。"
+        }
+      ],
+      "review_status": "pending_manual_review",
+      "warnings": [
+        "All roles and thresholds are rule-based candidates requiring source review",
+        "Review unparsed PDF/XLSX attachments separately"
+      ],
+      "review_notes": ""
+    },
+    {
+      "title": "国家医疗保障局关于新上市药品首发价格受理单位的公告",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/21/art_109_23721.html",
+      "source_url": "https://www.nhsa.gov.cn/art/2026/12/21/art_109_23721.html",
+      "source_quality": "extracted_needs_review",
+      "elements": [
+        {
+          "element": "listing_process",
+          "evidence_quotes": [
+            "自2027年1月1日起，医药企业可就新上市化学药品、生物药品首发挂网，自主选择1家新药首发受理单位申报首发价格。",
+            "在相关省级医保部门自主申报基础上，国家医保局综合考虑地域分布等因素，遴选确定北京市医保局、河北省医保局、上海市医保局、江苏省医保局、浙江省医保局、江西省医保局、广东省医保局、重庆市医保局、四川省医保局、新疆维吾尔自治区医保局为新上市药品首发价格受理单位（简称“新药首发受理单位”）。"
+          ],
+          "status": "needs_review"
+        }
+      ],
+      "date_candidates": [
+        {
+          "value": "2027年1月1日起",
+          "context": "自2027年1月1日起，医药企业可就新上市化学药品、生物药品首发挂网，自主选择1家新药首发受理单位申报首发价格。",
+          "role": "effective_date_candidate"
+        }
+      ],
+      "numeric_candidates": [
+        {
+          "value": "1家",
+          "type": "count_candidate",
+          "context": "自2027年1月1日起，医药企业可就新上市化学药品、生物药品首发挂网，自主选择1家新药首发受理单位申报首发价格。"
+        }
+      ],
+      "review_status": "pending_manual_review",
+      "warnings": [
+        "All roles and thresholds are rule-based candidates requiring source review",
+        "Review unparsed PDF/XLSX attachments separately"
+      ]
+    },
+    {
+      "title": "国家医疗保障局关于建立创新药等新上市药品首发价格形成机制 分类优化平台挂网服务的通知",
+      "url": "https://www.nhsa.gov.cn/art/2026/12/21/art_104_23718.html",
+      "source_url": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=5a70d400cfe74f03a8e21d5c0a12e1e1.txt",
+      "source_quality": "extracted_needs_review",
+      "elements": [
+        {
+          "element": "self_assessment",
+          "evidence_quotes": [
+            "企业可自主选择1家首发受理单位申报首发价格，无需重复申报，按要求提交自评量表及相关支持资料，并承诺对资料真实性、准确性、合规性负责。",
+            "建立首发价格挂网预受理制度，经预自评点数高、较高的新上市药品，自国家药监局出具上市许可申请受理通知之日起，企业可提前申报首发价格，首发受理单位提前介入提供政策指引。",
+            "自评点数高、较高的，各省级医保部门指导医药采购平台按照首发价格直接挂网，无需企业重复申报价格，大力提高临床转化效率。",
+            "自评点数高、较高的新上市药品，根据批准状态（正式批准、附条件批准）可获3—6年不等的首发价格稳定期。"
+          ],
+          "status": "needs_review"
+        },
+        {
+          "element": "price_stability",
+          "evidence_quotes": [
+            "自评点数高、较高的新上市药品，根据批准状态（正式批准、附条件批准）可获3—6年不等的首发价格稳定期。",
+            "稳定期内，对首发价格执行情况以监测为主，原则上不纳入药品价格治理范围，因企业主动降价、纳入基本医保目录或因价格招采失信行为按规定须剔除虚高价格空间等情形除外。",
+            "未选择首发价格集中受理模式或自评点数低的新上市药品价格按挂网规则管理，不设置价格稳定期。",
+            "八、建立首发价格稳定期制度。"
+          ],
+          "status": "needs_review"
+        },
+        {
+          "element": "economic_evidence",
+          "evidence_quotes": [
+            "自评点数较高的新上市药品，应提供经济性分析报告，引导首发价格与已上市同类药品保持合理比价；"
+          ],
+          "status": "needs_review"
+        },
+        {
+          "element": "listing_process",
+          "evidence_quotes": [
+            "企业可自主选择1家首发受理单位申报首发价格，无需重复申报，按要求提交自评量表及相关支持资料，并承诺对资料真实性、准确性、合规性负责。",
+            "建立首发价格挂网预受理制度，经预自评点数高、较高的新上市药品，自国家药监局出具上市许可申请受理通知之日起，企业可提前申报首发价格，首发受理单位提前介入提供政策指引。",
+            "企业选择首发受理单位，应回避药品上市许可持有人注册地和药品生产地。",
+            "临床意见书和行业协（学）会推荐书应提交首发受理单位核验。"
+          ],
+          "status": "needs_review"
+        }
+      ],
+      "date_candidates": [
+        {
+          "value": "2027年1月1日起",
+          "context": "2027年1月1日起，针对新上市化学药品和生物药品首次申报挂网挂价，在常规挂网受理的基础上增加集中受理模式。",
+          "role": "unclassified"
+        },
+        {
+          "value": "2027年1月1日起",
+          "context": "本通知自2027年1月1日起试行。",
+          "role": "effective_date_candidate"
+        },
+        {
+          "value": "2026年12月17日",
+          "context": "国家医疗保障局 2026年12月17日",
+          "role": "document_signature_date_candidate"
+        }
+      ],
+      "numeric_candidates": [
+        {
+          "value": "1家",
+          "type": "count_candidate",
+          "context": "企业可自主选择1家首发受理单位申报首发价格，无需重复申报，按要求提交自评量表及相关支持资料，并承诺对资料真实性、准确性、合规性负责。"
+        },
+        {
+          "value": "10个工作日",
+          "type": "procedure_duration_candidate",
+          "context": "异议内容影响自评分档的，需在10个工作日内处理异议后再行挂网。"
+        },
+        {
+          "value": "3—6年",
+          "type": "duration_candidate",
+          "context": "自评点数高、较高的新上市药品，根据批准状态（正式批准、附条件批准）可获3—6年不等的首发价格稳定期。"
+        }
+      ],
+      "review_status": "pending_manual_review",
+      "warnings": [
+        "All roles and thresholds are rule-based candidates requiring source review",
+        "Review unparsed PDF/XLSX attachments separately"
+      ]
+    }
+  ],
+  "note": "Review-only extraction. No automatic publication.",
+  "review_exported_at": "2026-12-24T07:27:33.280Z"
+}
