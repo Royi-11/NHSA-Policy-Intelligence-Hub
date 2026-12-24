@@ -1,0 +1,34 @@
+name: Build NHSA summary drafts (review only)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download latest body extraction artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          found=0
+          for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow extract-policy-bodies.yml --limit 30 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success") | .databaseId'); do
+            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name nhsa-body-pilot --dir body_artifact 2>/dev/null; then
+              found=1
+              break
+            fi
+          done
+          if [ "$found" -ne 1 ]; then echo "No successful body extraction artifact available"; exit 1; fi
+          cp body_artifact/policy_body_pilot.json policy_body_pilot.json
+      - name: Generate review-only summary drafts
+        run: python scripts/build_policy_summary_drafts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhsa-summary-drafts
+          path: policy_summary_drafts.json
+          if-no-files-found: error
