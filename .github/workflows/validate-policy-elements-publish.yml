@@ -1,0 +1,40 @@
+name: Validate publish-ready policy elements
+
+on:
+  pull_request:
+    paths:
+      - 'policy_elements_approved.json'
+      - 'scripts/validate_policy_elements.py'
+      - '.github/workflows/validate-policy-elements-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine if approved data is submitted
+        id: input
+        shell: bash
+        run: |
+          if [ -f policy_elements_approved.json ]; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_EVENT_NAME" = 'pull_request' ]; then
+              git diff --name-status "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" -- policy_elements_approved.json > /tmp/approved_changes.txt
+              if [ -s /tmp/approved_changes.txt ]; then
+                echo 'ERROR: Approved data changed or removed but file is missing.'
+                exit 1
+              fi
+            fi
+            echo 'SKIP: No approved data submitted; code-only change.'
+          fi
+      - name: Strict publication eligibility validation
+        if: steps.input.outputs.present == 'true'
+        run: python3 scripts/validate_policy_elements.py policy_elements_approved.json --publish
