@@ -1,4 +1,4 @@
-"""V5.1 pilot: extract up to 5 official NHSA article bodies, review only."""
+# V5.1: NHSA policy body extraction pilot"""V5.1 pilot: extract up to 5 official NHSA article bodies, review only."""
 import json, re, time
 from pathlib import Path
 from urllib.request import Request, urlopen
