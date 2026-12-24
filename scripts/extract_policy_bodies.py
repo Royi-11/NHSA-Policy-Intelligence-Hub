@@ -1,85 +1,136 @@
-# V5.1: NHSA policy body extraction pilot"""V5.1 pilot: extract up to 5 official NHSA article bodies, review only."""
-import json, re, time
+"""V5.1.1 NHSA body extraction pilot; never publishes results."""
+import json
+import re
+import time
 from pathlib import Path
-from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, urlunsplit
+from urllib.request import Request, urlopen
 from html.parser import HTMLParser
 
 INPUT = Path('discovery_report.json')
 LIMIT = 5
 
-class Text(HTMLParser):
+class VisibleText(HTMLParser):
     def __init__(self):
-        super().__init__(); self.parts=[]; self.skip=0
+        super().__init__()
+        self.parts = []
+        self.hidden = 0
     def handle_starttag(self, tag, attrs):
-        if tag in ('script','style','nav','footer'): self.skip+=1
-        if tag in ('p','div','br','li','h1','h2','h3','tr'): self.parts.append('\n')
+        if tag in ('script', 'style', 'nav', 'footer'):
+            self.hidden += 1
+        if not self.hidden and tag in ('p', 'div', 'br', 'li', 'h1', 'h2', 'h3', 'tr'):
+            self.parts.append('\n')
     def handle_endtag(self, tag):
-        if tag in ('script','style','nav','footer') and self.skip: self.skip-=1
+        if tag in ('script', 'style', 'nav', 'footer') and self.hidden:
+            self.hidden -= 1
     def handle_data(self, data):
-        if not self.skip: self.parts.append(data)
+        if not self.hidden:
+            self.parts.append(data)
 
-def clean_url(s):
-    s=str(s or '').strip().lstrip('[(').rstrip('])')
-    p=urlsplit(s)
-    if p.scheme!='https' or p.netloc.lower()!='www.nhsa.gov.cn': return ''
-    return urlunsplit((p.scheme,p.netloc,p.path,p.query,''))
+def official_url(value):
+    value = str(value or '').strip().lstrip('[(').rstrip('])')
+    parts = urlsplit(value)
+    if parts.scheme != 'https' or parts.hostname != 'www.nhsa.gov.cn':
+        return ''
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, ''))
 
-def get(url):
-    last=None
+def fetch(url):
+    error = None
     for attempt in range(3):
         try:
-            with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 (policy research; review only)'}),timeout=25) as r:
-                raw=r.read(2_000_000)
-                charset=r.headers.get_content_charset() or 'utf-8'
-            for enc in dict.fromkeys([charset,'utf-8','gb18030']):
-                try: return raw.decode(enc)
-                except (UnicodeDecodeError,LookupError): pass
-            return raw.decode('utf-8',errors='replace')
-        except Exception as e:
-            last=e; time.sleep(attempt+1)
-    raise RuntimeError(str(last))
+            req = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html,text/plain,*/*'})
+            with urlopen(req, timeout=30) as response:
+                raw = response.read(3_000_000)
+                charset = response.headers.get_content_charset() or 'utf-8'
+            for encoding in dict.fromkeys((charset, 'utf-8-sig', 'gb18030')):
+                try:
+                    return raw.decode(encoding)
+                except (UnicodeDecodeError, LookupError):
+                    continue
+            return raw.decode('utf-8', errors='replace')
+        except Exception as exc:
+            error = exc
+            time.sleep(attempt + 1)
+    raise RuntimeError(str(error))
 
-def tidy(s):
-    s=s.replace('\u3000',' ').replace('\xa0',' ')
-    lines=[re.sub(r'[ \t]+',' ',x).strip() for x in s.splitlines()]
-    return '\n'.join(x for x in lines if x)
+def tidy(text):
+    text = text.replace('\u3000', ' ').replace('\xa0', ' ')
+    lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in text.splitlines()]
+    return '\n'.join(line for line in lines if line)
 
-def extract_html(html,title):
-    # Prefer content container if site has one; otherwise use conservative text fallback.
-    match=re.search(r'<(?:div|article)[^>]+(?:id|class)=["\'][^"\']*(?:article-content|TRS_Editor|articleContent|content-body)[^"\']*["\'][^>]*>',html,re.I)
-    if match:
-        html=html[match.end():]
-        html=re.split(r'</(?:article|div)>',html,maxsplit=1,flags=re.I)[0]
-    parser=Text(); parser.feed(html)
-    text=tidy(''.join(parser.parts))
-    # Do not silently claim full text when article container is not recognized.
-    return text, bool(match)
+def html_text(html):
+    parser = VisibleText()
+    parser.feed(html)
+    text = tidy(''.join(parser.parts))
+    # Remove header and footer without deleting substantive article text.
+    starts = [text.find(s) for s in ('各相关企业：', '近日，', '各省、自治区', '各有关单位：') if s in text]
+    if starts:
+        text = text[min(starts):]
+    for marker in ('中国医保，一生守护！', '\n分享到:', '\n【打印】'):
+        if marker in text:
+            text = text.split(marker, 1)[0]
+    return text.strip()
+
+def txt_links(attachments):
+    links = []
+    for value in attachments if isinstance(attachments, list) else []:
+        url = official_url(value)
+        # NHSA download endpoints end with downfile.jsp, with filename=*.txt in query.
+        if url and re.search(r'(?:filename=)[^&]*\.txt(?:&|$)', url, flags=re.I):
+            links.append(url)
+    return links
 
 def main():
-    data=json.loads(INPUT.read_text(encoding='utf-8'))
-    rows=data.get('candidates',[])
-    if not isinstance(rows,list): raise ValueError('candidates must be a JSON array')
-    out=[]
-    for row in rows[:LIMIT]:
-        url=clean_url(row.get('url')); title=row.get('title','')
-        result={'url':url,'title':title,'date':row.get('date',''),'source_type':'','body':'','body_chars':0,'quality':'needs_manual_review','error':None}
+    report = json.loads(INPUT.read_text(encoding='utf-8'))
+    candidates = report.get('candidates', [])
+    if not isinstance(candidates, list):
+        raise ValueError('candidates must be a list')
+    records = []
+    for item in candidates[:LIMIT]:
+        url = official_url(item.get('url'))
+        record = {'url': url, 'title': item.get('title', ''), 'date': item.get('date', ''),
+                  'source_type': '', 'source_url': url, 'body': '', 'body_chars': 0,
+                  'quality': 'failed', 'error': None}
         try:
-            if not url: raise ValueError('invalid official article URL')
-            attachments=row.get('attachments',[])
-            if not isinstance(attachments,list): attachments=[]
-            txt=next((clean_url(x) for x in attachments if clean_url(x).lower().split('?')[0].endswith('.txt')),None)
-            if txt:
-                body=tidy(get(txt)); result['source_type']='official_txt_attachment'
+            if not url:
+                raise ValueError('Invalid NHSA article URL')
+            links = txt_links(item.get('attachments', []))
+            errors = []
+            body = ''
+            for link in links:
+                try:
+                    candidate = tidy(fetch(link))
+                    if len(candidate) >= 100 and '<html' not in candidate[:300].lower():
+                        body = candidate
+                        record['source_type'] = 'official_txt_attachment'
+                        record['source_url'] = link
+                        break
+                    errors.append('TXT attachment too short or HTML response')
+                except Exception as exc:
+                    errors.append('TXT retrieval: ' + str(exc))
+            if not body:
+                body = html_text(fetch(url))
+                record['source_type'] = 'html_fallback_unverified'
+            record['body_chars'] = len(body)
+            record['body'] = body[:30000]
+            if len(body) > 30000:
+                errors.append('Text truncated to 30000 characters')
+            if len(body) < 100 or '文件下载链接：' in body and len(body) < 900:
+                record['quality'] = 'incomplete'
+            elif record['source_type'] == 'official_txt_attachment':
+                record['quality'] = 'extracted_needs_review'
             else:
-                body,container_found=extract_html(get(url),title)
-                result['source_type']='html_article_container' if container_found else 'html_fallback_unverified'
-            result['body']=body[:30000]; result['body_chars']=len(body)
-            if len(body)<100: result['error']='short text; inspect official source'
-            if len(body)>30000: result['error']='body truncated at 30000 characters'
-        except Exception as exc: result['error']=str(exc)
-        out.append(result)
-    Path('policy_body_pilot.json').write_text(json.dumps({'checked_at_source':data.get('checked_at_utc'),'records':out,'note':'Extracted text only; not a verified summary or analysis. Do not publish automatically.'},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Processed',len(out),'records; errors:',sum(bool(r['error']) for r in out))
+                record['quality'] = 'extracted_needs_review'
+            record['error'] = '; '.join(errors) or None
+        except Exception as exc:
+            record['error'] = str(exc)
+        records.append(record)
+    Path('policy_body_pilot.json').write_text(json.dumps({
+        'checked_at_source': report.get('checked_at_utc'), 'records': records,
+        'note': 'Pilot text extraction; all records require manual source review; no auto-publication.'
+    }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('Processed:', len(records), 'Quality:', [r['quality'] for r in records])
 
-if __name__=='__main__': main()
+if __name__ == '__main__':
+    main()
+
