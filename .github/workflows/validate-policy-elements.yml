@@ -1,0 +1,40 @@
+name: Validate reviewed policy elements
+
+on:
+  pull_request:
+    paths:
+      - 'policy_elements_reviewed.json'
+      - 'scripts/validate_policy_elements.py'
+      - '.github/workflows/validate-policy-elements.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine whether reviewed JSON must exist
+        id: input
+        shell: bash
+        run: |
+          if [ -f policy_elements_reviewed.json ]; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_EVENT_NAME" = 'pull_request' ]; then
+              git diff --name-status "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" -- policy_elements_reviewed.json > /tmp/reviewed_changes.txt
+              if [ -s /tmp/reviewed_changes.txt ]; then
+                echo 'ERROR: reviewed JSON was changed or removed but is missing.'
+                exit 1
+              fi
+            fi
+            echo 'SKIP: No reviewed JSON in repository; code-only change.'
+          fi
+      - name: Validate review draft (no publishing)
+        if: steps.input.outputs.present == 'true'
+        run: python3 scripts/validate_policy_elements.py policy_elements_reviewed.json
