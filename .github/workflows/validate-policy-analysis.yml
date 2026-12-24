@@ -1,28 +1,28 @@
 name: Validate policy analysis JSON
+
 on:
   pull_request:
     branches: [main]
-    paths:
-      - policy_analysis.json
-      - scripts/validate_policy_analysis.py
-      - .github/workflows/validate-policy-analysis.yml
+
   push:
     branches: [main]
-    paths:
-      - policy_analysis.json
-      - scripts/validate_policy_analysis.py
-      - .github/workflows/validate-policy-analysis.yml
+
   workflow_dispatch:
+
 jobs:
   validate:
     name: validate
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Validate policy analysis data
         run: python scripts/validate_policy_analysis.py
